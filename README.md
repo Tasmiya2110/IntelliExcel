@@ -215,3 +215,4 @@ py -m pip freeze > requirements.txt
 
 <img width="626" height="385" alt="ss5" src="https://github.com/user-attachments/assets/a3ede3b8-0afc-4a71-aa48-3396fd3a0d2e" />
 
+<img width="556" height="331" alt="ss2" src="https://github.com/user-attachments/assets/fa6c5394-ef92-4b7c-a986-3edf90066807" />
