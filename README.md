@@ -213,3 +213,4 @@ py -m pip freeze > requirements.txt
 <img width="650" height="341" alt="ss4" src="https://github.com/user-attachments/assets/108b5b7a-0efe-4935-aa6d-56a366e0b216" />
 <img width="626" height="385" alt="ss5" src="https://github.com/user-attachments/assets/4cc86c28-58f8-4f13-b43a-2bb87f9d87b4" />
 
+<img width="1919" height="1040" alt="student_db1" src="https://github.com/user-attachments/assets/0cfca39a-a6c4-47a6-b8a8-ce599d6fc94f" />
