@@ -59,3 +59,81 @@ IntelliExcel is a Final Year Project (FYP) that lets you **describe an Excel fil
 ```bash
 git clone https://github.com/<your-username>/intelli-excel.git
 cd intelli-excel
+
+2. Install dependencies
+bash
+py -m pip install openpyxl pandas flask flask-cors pydantic python-dotenv google-genai tabulate
+3. Set your Gemini API key
+Windows (PowerShell, current session only):
+
+powershell
+$env:GEMINI_API_KEY = "your_api_key_here"
+
+4. Run the backend
+bash
+py Excel.py
+Flask starts at http://127.0.0.1:5000.
+
+5. Open the frontend
+Open main.html directly in your browser (or serve it with python -m http.server).
+
+🧭 Usage
+Generate an Excel file
+Open main.html
+
+Click Generate Data
+
+Type a prompt, e.g.:
+
+"Create a project timeline sheet with Task ID, Task Name, Start Date, End Date, and Status. 8 rows."
+
+Click Generate & Download → the .xlsx downloads automatically
+
+Analyze an Excel file
+Click Analyze File
+
+Upload a .xlsx file
+
+Optionally add a question, e.g. "What are the top 5 customers by revenue?"
+
+Click Run AI Analysis → results appear below
+
+📁 Project Structure
+text
+intelli-excel/
+├── Excel.py            # Flask backend + Gemini logic + Excel generation
+├── main.html           # Frontend dashboard (single-file UI)
+├── cmd.txt             # Quick setup commands (optional)
+├── requirements.txt    # (recommended) pip freeze output
+├── .env.example        # Sample env vars
+├── .gitignore
+└── README.md
+🔌 API Endpoints
+POST /generate-excel
+Body (JSON):
+
+json
+{ "prompt": "Create a sales sheet with Product, Price, and Date. 10 rows." }
+Response: binary .xlsx file (Content-Disposition: attachment).
+
+POST /analyze-excel
+Body (multipart/form-data):
+
+Field	Type	Description
+file	File	.xlsx file to analyze
+prompt	Text	Optional question about the data
+Response (JSON):
+
+json
+{ "analysis_summary": "## Key Insights\n- Revenue grew 23%...\n- Outlier detected in row 8..." }
+⚙️ Environment Variables
+Variable	Required	Description
+GEMINI_API_KEY	✅ Yes	Your Google Gemini API key
+🧠 How It Works
+Prompt → Schema — Pydantic classes (ExcelConfig, SheetConfig, ColumnConfig) define the expected structure. Gemini is called with response_schema=ExcelConfig, forcing it to return valid JSON.
+
+Schema → Data — generate_data_based_on_rule() fills each cell based on the data_type and data_rule returned by the LLM.
+
+Workbook assembly — openpyxl writes headers, applies styles, sets column widths, and formats currencies/dates.
+
+Analysis pipeline — Pandas reads the uploaded file; the first 10 rows plus df.describe() are sent to Gemini as context for a grounded analysis.
