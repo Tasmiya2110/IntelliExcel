@@ -53,6 +53,9 @@ IntelliExcel is a Final Year Project (FYP) that lets you **describe an Excel fil
 
 ---
 
+<img width="722" height="334" alt="ss1" src="https://github.com/user-attachments/assets/d333a149-dcbf-40e8-a4c8-18bbeea96b5b" />
+
+
 ## 🚀 Getting Started
 
 ### 1. Clone the repo
