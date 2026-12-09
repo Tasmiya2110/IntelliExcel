@@ -1,0 +1,7 @@
+$env:GEMINI_API_KEY = "your_api_key_here"
+
+py -m pip install openpyxl pandas flask flask-cors pydantic python-dotenv google-genai
+
+py -m pip install tabulate
+
+py Excel.py

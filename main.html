@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IntelliExcel - Final Year Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* --- Dark Theme Palette --- */
+        :root {
+            --color-dark-bg: #1e1e2d;
+            --color-sidebar: #27293d;
+            --color-card: #2f3249;
+            --color-primary-text: #e0e0e0;
+            --color-secondary-text: #a8a8b8;
+            --color-accent: #5e72e4;
+            --color-border: #44485e;
+            --color-shadow: rgba(0, 0, 0, 0.4);
+            --color-success: #69f0ae;
+            --color-error: #ff6e40;
+            --color-loading: #ffeb3b;
+        }
+
+        /* --- Base Styles & Layout --- */
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: var(--color-dark-bg);
+            color: var(--color-primary-text);
+        }
+
+        #app-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 100vh;
+        }
+
+        /* --- Sidebar Styles --- */
+        .sidebar {
+            background: var(--color-sidebar);
+            padding: 20px;
+            box-shadow: 2px 0 10px var(--color-shadow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            text-align: center;
+            padding: 10px 0 30px 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .sidebar-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sidebar-logo img {
+            width: 30px;
+            margin-right: 8px;
+            filter: drop-shadow(0 0 5px rgba(94, 114, 228, 0.5));
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            margin-top: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--color-secondary-text);
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background: var(--color-card);
+            color: var(--color-primary-text);
+        }
+
+        .nav-link.active {
+            background: var(--color-accent);
+            color: white;
+            box-shadow: 0 4px 10px rgba(94, 114, 228, 0.3);
+        }
+
+        /* --- Main Content Area --- */
+        .main-content {
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .main-card {
+            background: var(--color-card);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px var(--color-shadow);
+            padding: 40px 50px;
+            margin-bottom: 30px;
+        }
+
+        .title {
+            text-align: left;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--color-accent);
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: left;
+            font-size: 16px;
+            color: var(--color-secondary-text);
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        /* --- Input Area --- */
+        textarea {
+            width: 100%;
+            height: 120px;
+            /* Reduced Height */
+            border-radius: 12px;
+            padding: 18px;
+            font-size: 16px;
+            border: 1.5px solid var(--color-border);
+            resize: none;
+            outline: none;
+            background: var(--color-sidebar);
+            color: var(--color-primary-text);
+            transition: all 0.25s ease;
+            box-sizing: border-box;
+        }
+
+        textarea:focus {
+            border-color: var(--color-accent);
+            background: var(--color-sidebar);
+            box-shadow: 0 0 0 4px rgba(94, 114, 228, 0.2);
+        }
+
+        /* --- Buttons --- */
+        .button-container {
+            display: flex;
+            justify-content: flex-start;
+            margin-top: 20px;
+        }
+
+        button {
+            background: var(--color-accent);
+            color: white;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(94, 114, 228, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        button:hover {
+            background: #4b5bb8;
+            transform: translateY(-1px);
+        }
+
+        button:disabled {
+            background: #44485e;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .mode-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: none;
+            font-weight: 500;
+        }
+
+        /* --- Status and History Styles --- */
+        #statusMessage {
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 48px;
+        }
+
+        .status-initial {
+            background: #373a53;
+            color: var(--color-secondary-text);
+        }
+
+        .status-loading {
+            background: #454d6d;
+            color: var(--color-loading);
+        }
+
+        .status-success {
+            background: #1c4a25;
+            color: var(--color-success);
+        }
+
+        .status-error {
+            background: #4a212c;
+            color: var(--color-error);
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-left-color: var(--color-accent);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--color-sidebar);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--color-border);
+        }
+
+        .card h3 {
+            color: var(--color-accent);
+            margin-top: 0;
+            font-weight: 600;
+            border-bottom: 2px solid var(--color-accent);
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+
+        /* Analysis Output Styling */
+        #analysisOutput {
+            white-space: pre-wrap;
+            color: var(--color-primary-text);
+            background: var(--color-sidebar);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--color-border);
+        }
+
+        /* File Input Styling */
+        #fileInput {
+            padding: 10px;
+            background: var(--color-sidebar);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            color: var(--color-primary-text);
+            width: 100%;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="app-layout">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <span class="sidebar-logo">
+                    <img src="https://cdn-icons-png.flaticon.com/512/732/732220.png" alt="Excel Icon" />
+                    IntelliExcel
+                </span>
+            </div>
+
+            <a href="#" class="nav-link active" data-page="generator">
+                <i class="fas fa-magic"></i> Utility Hub
+            </a>
+            <a href="#" class="nav-link" data-page="history">
+                <i class="fas fa-history"></i> History
+            </a>
+            <a href="#" class="nav-link" data-page="settings">
+                <i class="fas fa-cog"></i> Settings
+            </a>
+            <div style="flex-grow: 1;"></div>
+            <div class="nav-link"
+                style="margin-bottom: 0; cursor: default; font-size: 14px; color: var(--color-secondary-text);">
+                <i class="fas fa-code-branch"></i> FYP v1.0
+            </div>
+        </div>
+
+        <div class="main-content">
+
+            <div class="main-card" id="utility-card">
+                <div class="title">Intelligent Excel Utility</div>
+                <div class="subtitle">Switch between AI-driven **Generation** and **Analysis** modes.</div>
+
+                <div style="display: flex; gap: 15px; margin-bottom: 25px;">
+                    <button id="modeGenerateBtn" class="mode-btn" onclick="setMode('generate')">
+                        <i class="fas fa-magic"></i> Generate Data
+                    </button>
+                    <button id="modeAnalyzeBtn" class="mode-btn" onclick="setMode('analyze')">
+                        <i class="fas fa-chart-pie"></i> Analyze File
+                    </button>
+                </div>
+
+                <div id="generationSection">
+                    <h3>Describe the custom Excel structure you need:</h3>
+                    <textarea id="promptInput"
+                        placeholder="Example: Create a sheet named 'Quarterly Report' with columns 'Month', 'Revenue (in USD)', and 'Expense'. Generate 12 rows of random data."></textarea>
+
+                    <div class="button-container">
+                        <button id="generateButton" onclick="generateExcel()">
+                            <i class="fas fa-download"></i> Generate & Download
+                        </button>
+                    </div>
+                </div>
+
+                <div id="analysisSection" style="display:none;">
+                    <h3>Upload your existing data file (.xlsx) for AI analysis:</h3>
+                    <input type="file" id="fileInput" accept=".xlsx">
+                    <textarea id="analysisPrompt"
+                        placeholder="Optional: Ask specific questions about the data, e.g., 'What are the top 5 customers by revenue?'"
+                        style="height: 80px;"></textarea>
+
+                    <div class="button-container">
+                        <button id="analyzeButton" onclick="analyzeData()">
+                            <i class="fas fa-microscope"></i> Run AI Analysis
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="main-card" id="analysisResultCard" style="display:none;">
+                <h2>📊 AI Analysis Results</h2>
+                <div id="analysisOutput">
+                    The analysis summary will appear here after the file is processed.
+                </div>
+            </div>
+
+            <div class="main-card">
+                <h2>Process Status</h2>
+                <div id="statusMessage" class="status-initial">
+                    <i class="fas fa-info-circle"></i>
+                    Ready to receive your natural language prompt.
+                </div>
+            </div>
+
+            <div class="grid-layout">
+                <div class="card">
+                    <h3><i class="fas fa-lightbulb"></i> Prompt Examples</h3>
+                    <div id="exampleList">
+                        <div class="example-item"
+                            data-prompt="Create a monthly budget sheet named 'Budget 2025' with columns for 'Category', 'Planned', 'Actual', and 'Difference'. Generate 12 rows of sample data.">
+                            Budget Sheet Example</div>
+                        <div class="example-item"
+                            data-prompt="Design a project timeline sheet with columns 'Task ID', 'Task Name', 'Start Date', 'End Date', and 'Status'. Generate 8 rows.">
+                            Project Timeline</div>
+                        <div class="example-item"
+                            data-prompt="Generate a list of 20 customer records named 'CRM Leads' with columns 'Name', 'Email', 'City (from US)', and 'Lead Score (1-100)'.">
+                            Customer Leads Data</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-history"></i> Recent Downloads</h3>
+                    <div id="historyList">
+                        <div class="history-item" style="border-bottom: none;">No recent files downloaded yet.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const PROMPT_INPUT = document.getElementById('promptInput');
+        const STATUS_MESSAGE = document.getElementById('statusMessage');
+        const GENERATE_BUTTON = document.getElementById('generateButton');
+        const HISTORY_LIST = document.getElementById('historyList');
+        const FILE_INPUT = document.getElementById('fileInput');
+        const ANALYSIS_PROMPT = document.getElementById('analysisPrompt');
+        const ANALYSIS_OUTPUT = document.getElementById('analysisOutput');
+        const GENERATION_SECTION = document.getElementById('generationSection');
+        const ANALYSIS_SECTION = document.getElementById('analysisSection');
+        const ANALYSIS_RESULT_CARD = document.getElementById('analysisResultCard');
+
+        let history = JSON.parse(localStorage.getItem('excelHistory')) || [];
+        let currentMode = 'generate';
+
+        if (history.length > 0) {
+            renderHistory();
+        }
+
+        document.getElementById('exampleList').addEventListener('click', function (e) {
+            if (e.target.classList.contains('example-item')) {
+                PROMPT_INPUT.value = e.target.dataset.prompt;
+                PROMPT_INPUT.focus();
+                setMode('generate');
+            }
+        });
+
+        function updateStatus(message, type) {
+            STATUS_MESSAGE.className = '';
+            STATUS_MESSAGE.classList.add(`status-${type}`);
+            let icon = '';
+            const loadingIcon = '<div class="spinner"></div>';
+
+            if (type === 'loading') {
+                icon = loadingIcon;
+                GENERATE_BUTTON.disabled = true;
+                document.getElementById('analyzeButton').disabled = true;
+                const buttonToUpdate = (currentMode === 'generate' ? GENERATE_BUTTON : document.getElementById('analyzeButton'));
+                buttonToUpdate.innerHTML = icon + ' Processing...';
+            } else {
+                GENERATE_BUTTON.disabled = false;
+                document.getElementById('analyzeButton').disabled = false;
+                if (type === 'success') icon = '<i class="fas fa-check-circle"></i>';
+                else if (type === 'error') icon = '<i class="fas fa-times-circle"></i>';
+                else icon = '<i class="fas fa-info-circle"></i>';
+
+                GENERATE_BUTTON.innerHTML = '<i class="fas fa-download"></i> Generate & Download';
+                document.getElementById('analyzeButton').innerHTML = '<i class="fas fa-microscope"></i> Run AI Analysis';
+            }
+            STATUS_MESSAGE.innerHTML = `${icon} <span>${message}</span>`;
+        }
+
+        function addToHistory(filename) {
+            const timestamp = new Date().toLocaleTimeString();
+            history.unshift({ filename: filename, time: timestamp });
+            history = history.slice(0, 5);
+            localStorage.setItem('excelHistory', JSON.stringify(history));
+            renderHistory(filename);
+        }
+
+        function renderHistory(newFileName = null) {
+            HISTORY_LIST.innerHTML = '';
+            if (history.length === 0) {
+                HISTORY_LIST.innerHTML = '<div class="history-item" style="border-bottom: none;">No recent files downloaded yet.</div>';
+                return;
+            }
+
+            history.forEach((item, index) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'history-item';
+                const newBadge = (item.filename === newFileName && index === 0) ? ' <span style="color:var(--color-success);">(NEW)</span>' : '';
+                itemDiv.innerHTML = `<i class="fas fa-file-excel" style="color:var(--color-success);"></i> ${item.filename} <span style="float:right; color:var(--color-secondary-text);">${item.time}</span>${newBadge}`;
+                HISTORY_LIST.appendChild(itemDiv);
+            });
+        }
+
+        function setMode(mode) {
+            currentMode = mode;
+            const generateBtn = document.getElementById('modeGenerateBtn');
+            const analyzeBtn = document.getElementById('modeAnalyzeBtn');
+
+            const accent = 'var(--color-accent)';
+            const card = 'var(--color-card)';
+            const text = 'var(--color-primary-text)';
+
+            generateBtn.style.background = mode === 'generate' ? accent : card;
+            generateBtn.style.color = mode === 'generate' ? 'white' : text;
+            analyzeBtn.style.background = mode === 'analyze' ? accent : card;
+            analyzeBtn.style.color = mode === 'analyze' ? 'white' : text;
+
+            GENERATION_SECTION.style.display = mode === 'generate' ? 'block' : 'none';
+            ANALYSIS_SECTION.style.display = mode === 'analyze' ? 'block' : 'none';
+            ANALYSIS_RESULT_CARD.style.display = 'none'; // Hide results when switching modes
+
+            updateStatus('Ready in ' + (mode === 'generate' ? 'Generation Mode.' : 'Analysis Mode.'), 'initial');
+        }
+
+        // Initialize mode
+        setMode('generate');
+
+        // --- Core Fetch Function for GENERATION ---
+        async function generateExcel() {
+            const prompt = PROMPT_INPUT.value.trim();
+
+            if (!prompt) {
+                updateStatus('Please enter a prompt to begin automation.', 'error');
+                return;
+            }
+
+            updateStatus('1/3: Sending prompt to AI for interpretation...', 'loading');
+
+            try {
+                const response = await fetch('http://127.0.0.1:5000/generate-excel', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt: prompt })
+                });
+
+                if (response.ok) {
+                    updateStatus('2/3: Interpretation complete. Generating Excel workbook...', 'loading');
+
+                    const contentDisposition = response.headers.get('Content-Disposition');
+                    let filename = 'generated_sheet.xlsx';
+                    if (contentDisposition) {
+                        const match = contentDisposition.match(/filename="?(.+)"?$/i);
+                        if (match) { filename = match[1]; }
+                    }
+
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    window.URL.revokeObjectURL(url);
+
+                    updateStatus(`3/3: Success! File "${filename}" downloaded.`, 'success');
+                    addToHistory(filename);
+                    PROMPT_INPUT.value = '';
+                } else {
+                    const errorData = await response.json();
+                    updateStatus(`❌ Backend Error: ${errorData.error || 'Failed to generate file.'}`, 'error');
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                updateStatus('⚠️ Network Error: Could not connect to the backend server (Is app.py running on port 5000?).', 'error');
+            }
+        }
+
+        // --- Core Fetch Function for ANALYSIS ---
+        async function analyzeData() {
+            const file = FILE_INPUT.files[0];
+            const prompt = ANALYSIS_PROMPT.value.trim();
+
+            if (!file) {
+                updateStatus('Please select an Excel file (.xlsx) to upload.', 'error');
+                return;
+            }
+            if (!file.name.endsWith('.xlsx')) {
+                updateStatus('Invalid file type. Please upload a .xlsx file.', 'error');
+                return;
+            }
+
+            updateStatus('1/3: Uploading file and preparing for analysis...', 'loading');
+            ANALYSIS_RESULT_CARD.style.display = 'none';
+            ANALYSIS_OUTPUT.textContent = "Processing...";
+
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('prompt', prompt);
+
+            try {
+                const response = await fetch('http://127.0.0.1:5000/analyze-excel', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    updateStatus('2/3: File processed. Sending data to AI for deep analysis...', 'loading');
+                    const result = await response.json();
+
+                    ANALYSIS_OUTPUT.textContent = result.analysis_summary || 'No detailed analysis returned.';
+                    ANALYSIS_RESULT_CARD.style.display = 'block';
+
+                    updateStatus('3/3: Analysis Complete! See results below.', 'success');
+                } else {
+                    const errorData = await response.json();
+                    ANALYSIS_OUTPUT.textContent = 'Error: ' + (errorData.error || 'Failed to process file on the server.');
+                    ANALYSIS_RESULT_CARD.style.display = 'block';
+                    updateStatus(`❌ Backend Error: ${errorData.error || 'Analysis failed.'}`, 'error');
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                updateStatus('⚠️ Network Error: Could not connect to the backend server.', 'error');
+            }
+        }
+    </script>
+</body>
+
+</html>
+
