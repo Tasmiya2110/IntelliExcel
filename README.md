@@ -7,7 +7,7 @@
 ![Gemini](https://img.shields.io/badge/Google-Gemini-4285F4?logo=google&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-IntelliExcel is a Final Year Project (FYP) that lets you **describe an Excel file in plain English** and get a fully populated `.xlsx` back — or **upload an existing workbook** and receive an AI-generated analysis with trends, outliers, and insights.
+IntelliExcel lets you **describe an Excel file in plain English** and get a fully populated `.xlsx` back — or **upload an existing workbook** and receive an AI-generated analysis with trends, outliers, and insights.
 
 ---
 
