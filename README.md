@@ -206,3 +206,9 @@ And generate a requirements.txt:
 
 bash
 py -m pip freeze > requirements.txt
+
+<img width="722" height="334" alt="ss1" src="https://github.com/user-attachments/assets/72f6db17-d8c9-4d54-ac49-eeae4dcdef9c" />
+<img width="556" height="331" alt="ss2" src="https://github.com/user-attachments/assets/e8b15c73-b48c-4501-9014-44de0e124d70" />
+<img width="693" height="412" alt="ss3" src="https://github.com/user-attachments/assets/4bb2b877-f631-4075-9c18-242b51439a3d" />
+<img width="650" height="341" alt="ss4" src="https://github.com/user-attachments/assets/b5f452f1-554c-406f-8e4f-9c1b0e812449" />
+<img width="626" height="385" alt="ss5" src="https://github.com/user-attachments/assets/3fb3e821-5656-4dcb-83e9-e5cce4c95518" />
