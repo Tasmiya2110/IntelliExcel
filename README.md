@@ -59,7 +59,6 @@ IntelliExcel is a Final Year Project (FYP) that lets you **describe an Excel fil
 ```bash
 git clone https://github.com/<your-username>/intelli-excel.git
 cd intelli-excel
-
 2. Install dependencies
 bash
 py -m pip install openpyxl pandas flask flask-cors pydantic python-dotenv google-genai tabulate
@@ -68,7 +67,14 @@ Windows (PowerShell, current session only):
 
 powershell
 $env:GEMINI_API_KEY = "your_api_key_here"
+macOS / Linux:
 
+bash
+export GEMINI_API_KEY="your_api_key_here"
+Or create a .env file in the project root:
+
+env
+GEMINI_API_KEY=your_api_key_here
 4. Run the backend
 bash
 py Excel.py
@@ -137,3 +143,66 @@ Schema → Data — generate_data_based_on_rule() fills each cell based on the d
 Workbook assembly — openpyxl writes headers, applies styles, sets column widths, and formats currencies/dates.
 
 Analysis pipeline — Pandas reads the uploaded file; the first 10 rows plus df.describe() are sent to Gemini as context for a grounded analysis.
+
+🛣 Roadmap
+□ Multi-sheet prompt support in the UI
+□ Charts generated automatically from data
+□ Streaming analysis output
+□ Docker Compose setup
+□ Deploy backend to Render / Fly.io
+🤝 Contributing
+Fork the repo
+
+Create a branch: git checkout -b feature/your-feature
+
+Commit: git commit -m "Add your feature"
+
+Push: git push origin feature/your-feature
+
+Open a Pull Request
+
+📄 License
+Released under the MIT License. See LICENSE for details.
+
+👤 Author
+Your Name
+
+GitHub: @your-username
+
+LinkedIn: your-profile
+
+⭐ If you found this project useful, give it a star!
+
+text
+
+---
+
+## ⚠️ Before you push — quick fixes
+
+Your `Excel.py` imports `openpyxl.styles` and `openpyxl.styles.PatternFill` but only imports `openpyxl.utils.datetime`. Add this at the top:
+
+```python
+import openpyxl
+import openpyxl.styles   # <-- required for PatternFill / Font
+Otherwise generate_excel_file() will throw AttributeError: module 'openpyxl' has no attribute 'styles'.
+
+Also create these two files (I can generate them if you want):
+
+.env.example
+env
+GEMINI_API_KEY=your_api_key_here
+.gitignore
+gitignore
+__pycache__/
+*.pyc
+.env
+.env.local
+*.xlsx
+!sample.xlsx
+.venv/
+venv/
+.DS_Store
+And generate a requirements.txt:
+
+bash
+py -m pip freeze > requirements.txt
