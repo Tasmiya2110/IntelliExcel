@@ -54,7 +54,10 @@ IntelliExcel is a Final Year Project (FYP) that lets you **describe an Excel fil
 ---
 
 <img width="722" height="334" alt="ss1" src="https://github.com/user-attachments/assets/d333a149-dcbf-40e8-a4c8-18bbeea96b5b" />
-
+<img width="556" height="331" alt="ss2" src="https://github.com/user-attachments/assets/4956beb5-e7e6-4cd1-a60d-c5a71b805e38" />
+<img width="693" height="412" alt="ss3" src="https://github.com/user-attachments/assets/9978a554-5909-4606-9ab9-47c219ba4119" />
+<img width="650" height="341" alt="ss4" src="https://github.com/user-attachments/assets/d0c55dd9-07a5-4aff-a803-383a9c5150a1" />
+<img width="626" height="385" alt="ss5" src="https://github.com/user-attachments/assets/81412df7-3373-43c8-a2bf-eaa5e85fb41f" />
 
 ## 🚀 Getting Started
 
